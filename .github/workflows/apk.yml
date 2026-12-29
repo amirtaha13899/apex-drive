@@ -1,0 +1,28 @@
+name: Publish APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the APK build
+        run: |
+          curl -fL --retry 5 -o apex-drive.apk https://apex-night-drive-yjzcqu.freebuff.site/apex-drive.apk
+          ls -lh apex-drive.apk
+      - name: Commit the APK to this repository
+        run: |
+          git config user.name "APEX DRIVE builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add apex-drive.apk
+          git commit -m "Add APEX DRIVE APK build" || echo "no change"
+          git push
