@@ -1,5 +1,6 @@
 name: Publish APK
 
+# refresh: 2
 on:
   push:
     branches: [main]
