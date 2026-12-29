@@ -1,6 +1,6 @@
 name: Publish APK
 
-# refresh: 2
+# refresh: 4
 on:
   push:
     branches: [main]
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download the APK build
         run: |
-          curl -fL --retry 5 -o apex-drive.apk https://apex-night-drive-yjzcqu.freebuff.site/apex-drive.apk
+          curl -fL --retry 5 -H 'Cache-Control: no-cache' -H 'Pragma: no-cache' -o apex-drive.apk "https://apex-night-drive-yjzcqu.freebuff.site/apex-drive.apk?build=release-1.1"
           ls -lh apex-drive.apk
       - name: Commit the APK to this repository
         run: |
